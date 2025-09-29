@@ -16,6 +16,7 @@ struct WrappedHeroItem: Identifiable, Equatable {
 
 private enum DemoTab: String, CaseIterable, Identifiable {
     case home
+    case game
     case units
     case items
     case shop
@@ -26,6 +27,7 @@ private enum DemoTab: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .home: return "Home"
+        case .game: return "Game"
         case .units: return "Units"
         case .items: return "Items"
         case .shop: return "Shop"
@@ -36,6 +38,7 @@ private enum DemoTab: String, CaseIterable, Identifiable {
     var systemIcon: String {
         switch self {
         case .home: return "house.fill"
+        case .game: return "car.fill"
         case .units: return "person.3.fill"
         case .items: return "bag.fill"
         case .shop: return "cart.fill"
@@ -217,6 +220,8 @@ struct DemoRootView: View {
         switch selectedTab {
         case .home:
             homeContent
+        case .game:
+            RunnerGameView()
         default:
             placeholderContent
         }
