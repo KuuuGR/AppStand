@@ -55,30 +55,25 @@ struct DemoRootView: View {
 
     private let heroItems: [HeroItem] = [
         .init(
-            title: "Arena",
-            systemIcon: "trophy.fill",
-            tagline: "Climb the ranked ladder",
-            detail: "Challenge rival squads, earn trophies, and unlock weekly rewards tailored to your team."),
+            title: "Oracle",
+            systemIcon: "sparkles",
+            tagline: "Glimpse beyond the veil",
+            detail: "Draw daily insights, cast lots, and receive messages from the unseen."),
         .init(
-            title: "World",
-            systemIcon: "map.fill",
-            tagline: "Chart new territories",
-            detail: "Scout fresh zones, reveal secrets, and secure fast-travel routes for the guild."),
+            title: "Astral",
+            systemIcon: "moon.stars.fill",
+            tagline: "Walk the midnight path",
+            detail: "Practice lucid journeys, track moon phases, and align with cosmic rhythms."),
         .init(
-            title: "Expedition",
-            systemIcon: "paperplane.fill",
-            tagline: "Deploy your specialists",
-            detail: "Send operatives on timed missions to gather intel, materials, and rare crafting cores."),
+            title: "Encounters",
+            systemIcon: "eye.fill",
+            tagline: "Spirits, mediums, phenomena",
+            detail: "Record sightings, channel guidance, and catalogue synchronicities and UFO logs."),
         .init(
-            title: "Calendar",
-            systemIcon: "calendar",
-            tagline: "Plan the week ahead",
-            detail: "Sync upcoming events, seasonal quests, and collaborative raids with your crew."),
-        .init(
-            title: "Cactular",
-            systemIcon: "home",
-            tagline: "Plan the week ahead",
-            detail: "Sync upcoming events, seasonal quests, and collaborative raids with your crew.")
+            title: "Chronicle",
+            systemIcon: "book.closed.fill",
+            tagline: "Write your soul’s passage",
+            detail: "Journal past lives, prophecies, and daily omens in your illuminated grimoire.")
     ]
 
     private var wrappedHeroItems: [WrappedHeroItem] {
@@ -122,18 +117,17 @@ struct DemoRootView: View {
                     .padding(.top, 24)
                     .padding(.horizontal, 12)
                 }
-                .navigationTitle("Vortex")
+                .navigationTitle("Aether")
                 .toolbarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .navigationBarLeading) {
-                        Text("AppStand")
+                        Text("Aether")
                             .font(.headline)
                             .foregroundStyle(.white.opacity(0.9))
                     }
 
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Button {
-                            print("Inbox tapped")
                         } label: {
                             Image(systemName: "tray.fill")
                         }
@@ -141,7 +135,6 @@ struct DemoRootView: View {
 
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Button {
-                            print("Menu tapped")
                         } label: {
                             Image(systemName: "line.3.horizontal.decrease")
                         }
@@ -178,11 +171,11 @@ struct DemoRootView: View {
     private var background: some View {
         LinearGradient(
             gradient: Gradient(colors: [
-                Color(red: 32/255, green: 38/255, blue: 68/255),
-                Color(red: 54/255, green: 20/255, blue: 70/255)
+                Color(red: 6/255, green: 10/255, blue: 22/255),
+                Color(red: 5/255, green: 44/255, blue: 53/255)
             ]),
-            startPoint: .top,
-            endPoint: .bottom
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
         )
         .ignoresSafeArea()
     }
@@ -205,11 +198,11 @@ struct DemoRootView: View {
 
             Text(heroItems[selectedHeroIndex].tagline)
                 .font(.headline.weight(.semibold))
-                .foregroundStyle(.white.opacity(0.85))
+                .foregroundStyle(Color.cyan.opacity(0.9))
 
             Text(heroItems[selectedHeroIndex].detail)
                 .font(.body)
-                .foregroundStyle(.white.opacity(0.7))
+                .foregroundStyle(.white.opacity(0.82))
                 .fixedSize(horizontal: false, vertical: true)
 
             Spacer()
@@ -246,7 +239,7 @@ struct DemoRootView: View {
     }
 
     private var stageBackground: some View {
-        LinearGradient(colors: [Color.black.opacity(0.3), Color.black.opacity(0.45)], startPoint: .topLeading, endPoint: .bottomTrailing)
+        LinearGradient(colors: [Color.cyan.opacity(0.12), Color.purple.opacity(0.12)], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
     private var heroRail: some View {
@@ -260,17 +253,17 @@ struct DemoRootView: View {
                     Image(systemName: item.content.systemIcon)
                         .font(.system(size: 22, weight: .semibold))
                         .symbolRenderingMode(.palette)
-                        .foregroundStyle(Color.white, Color.white.opacity(0.65))
+                        .foregroundStyle(Color.cyan, Color.white.opacity(0.7))
                         .frame(width: 46, height: 46)
-                        .background(Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .background(Color.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text(item.content.title)
                             .font(.headline)
                             .foregroundStyle(.white)
-                        Text("Swipe to explore")
+                        Text("Swipe the veil")
                             .font(.caption)
-                            .foregroundStyle(.white.opacity(0.65))
+                            .foregroundStyle(.white.opacity(0.7))
                     }
 
                     Spacer()
@@ -330,7 +323,7 @@ struct DemoRootView: View {
             ForEach(heroItems.indices, id: \.self) { index in
                 Circle()
                     .frame(width: 6, height: 6)
-                    .foregroundStyle(index == selectedHeroIndex ? Color.white : Color.white.opacity(0.35))
+                    .foregroundStyle(index == selectedHeroIndex ? Color.cyan : Color.white.opacity(0.35))
             }
         }
         .frame(maxWidth: .infinity)
